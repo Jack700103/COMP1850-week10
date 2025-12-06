@@ -31,7 +31,7 @@ file_name = ""
 
 
 import sys
-import zipfile
+from zipfile import ZipFile, BadZipFile
 
 if len(sys.argv) != 2:
     print("Usage: python ziplist.py <filename.zip>")
@@ -40,15 +40,17 @@ if len(sys.argv) != 2:
 file_name = sys.argv[1]
 
 try:
-    with zipfile.ZipFile(file_name, 'r') as zip:
-        if not zip.testzip():
-            for file_info in zip.infolist():
-                print(file_info.filename)
-        else:
-            raise zipfile.BadZipFile
+    with open(file_name, 'rb') as f:
+        pass
 except FileNotFoundError:
     print(f"File not found: python ziplist.py {file_name}")
     sys.exit(1)
-except zipfile.BadZipFile:
+
+try:
+    with ZipFile(file_name, 'r') as zip_file:
+        for name in zip_file.namelist():
+            print(name)
+except BadZipFile:
     print(f"Bad zip file: python ziplist.py {file_name}")
     sys.exit(1)
+
