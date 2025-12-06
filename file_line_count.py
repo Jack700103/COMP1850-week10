@@ -35,11 +35,15 @@ if len(sys.argv) != 2:
 file_name = sys.argv[1]
 
 try:
-    with open(file_name, 'r') as file:
+    with open(file_name, 'r', encoding='utf-8') as file:
         lines = file.readlines()
-        number_of_lines = sum(1 for line in lines if line.strip() != '')
 except FileNotFoundError:
     print(f"File not found: python file_line_count.py {file_name}")
     sys.exit(1)
+
+number_of_lines = 0
+for line in lines:
+    if line.strip():
+        number_of_lines += 1
 
 print(f"{file_name} has {number_of_lines} lines")
