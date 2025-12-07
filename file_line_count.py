@@ -29,7 +29,7 @@ number_of_lines = 0
 import sys
 
 if len(sys.argv) != 2:
-    print("Usage: python file_line_count.py <filename.txt>")
+    print("Usage: python file_line_count.py <filename.txt>", file=sys.stderr)
     sys.exit(1)
 
 file_name = sys.argv[1]
@@ -38,7 +38,7 @@ try:
     with open(file_name, 'r', encoding='utf-8') as file:
         lines = file.readlines()
 except FileNotFoundError:
-    print(f"File not found: python file_line_count.py {file_name}")
+    print(f"File not found: python file_line_count.py {file_name}", file=sys.stderr)
     sys.exit(1)
 
 number_of_lines = 0

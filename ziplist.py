@@ -34,7 +34,7 @@ import sys
 from zipfile import ZipFile, BadZipFile
 
 if len(sys.argv) != 2:
-    print("Usage: python ziplist.py <filename.zip>")
+    print("Usage: python ziplist.py <file.zip>", file=sys.stderr)
     sys.exit(1)
 
 file_name = sys.argv[1]
@@ -43,7 +43,7 @@ try:
     with open(file_name, 'rb') as f:
         pass
 except FileNotFoundError:
-    print(f"File not found: python ziplist.py {file_name}")
+    print(f"File not found: python ziplist.py {file_name}", file=sys.stderr)
     sys.exit(1)
 
 try:
@@ -51,6 +51,5 @@ try:
         for name in zip_file.namelist():
             print(name)
 except BadZipFile:
-    print(f"Bad zip file: python ziplist.py {file_name}")
+    print(f"Bad zip file: python ziplist.py {file_name}", file=sys.stderr)
     sys.exit(1)
-
